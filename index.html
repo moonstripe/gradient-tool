@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gradient Machine - Color Palette Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>The Gradient Machine</h1>
+            <p class="subtitle">Create beautiful color palettes using HSV color theory</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2>Define Your Brand Colors</h2>
+                
+                <div class="color-input">
+                    <label for="primary-color">Primary Color</label>
+                    <div class="color-picker-group">
+                        <input type="color" id="primary-color" value="#3b82f6">
+                        <input type="text" id="primary-hex" value="#3b82f6" class="hex-input">
+                    </div>
+                </div>
+
+                <div class="color-input">
+                    <label for="accent-color">Accent Color</label>
+                    <div class="color-picker-group">
+                        <input type="color" id="accent-color" value="#8b5cf6">
+                        <input type="text" id="accent-hex" value="#8b5cf6" class="hex-input">
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="generate-btn">Generate Palette</button>
+            </div>
+
+            <div class="hsv-wheel-section">
+                <h2>HSV Color Wheel</h2>
+                <canvas id="hsv-wheel" width="400" height="400"></canvas>
+                <div class="wheel-info">
+                    <p>Primary and accent colors are shown on the wheel. Generated colors will appear based on complementary HSV relationships.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="palette-section">
+            <h2>Generated Color Palette</h2>
+            <div class="palette-grid">
+                <div class="palette-item" data-type="primary">
+                    <div class="color-preview" id="primary-preview"></div>
+                    <div class="color-info">
+                        <span class="color-label">Primary</span>
+                        <span class="color-value" id="primary-value">#3b82f6</span>
+                    </div>
+                </div>
+
+                <div class="palette-item" data-type="accent">
+                    <div class="color-preview" id="accent-preview"></div>
+                    <div class="color-info">
+                        <span class="color-label">Accent</span>
+                        <span class="color-value" id="accent-value">#8b5cf6</span>
+                    </div>
+                </div>
+
+                <div class="palette-item" data-type="info">
+                    <div class="color-preview" id="info-preview"></div>
+                    <div class="color-info">
+                        <span class="color-label">Info</span>
+                        <span class="color-value" id="info-value">#0ea5e9</span>
+                    </div>
+                </div>
+
+                <div class="palette-item" data-type="success">
+                    <div class="color-preview" id="success-preview"></div>
+                    <div class="color-info">
+                        <span class="color-label">Success</span>
+                        <span class="color-value" id="success-value">#22c55e</span>
+                    </div>
+                </div>
+
+                <div class="palette-item" data-type="warning">
+                    <div class="color-preview" id="warning-preview"></div>
+                    <div class="color-info">
+                        <span class="color-label">Warning</span>
+                        <span class="color-value" id="warning-value">#f59e0b</span>
+                    </div>
+                </div>
+
+                <div class="palette-item" data-type="error">
+                    <div class="color-preview" id="error-preview"></div>
+                    <div class="color-info">
+                        <span class="color-label">Error</span>
+                        <span class="color-value" id="error-value">#ef4444</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scss-editor-section">
+            <h2>SCSS Variables Editor</h2>
+            <div class="editor-layout">
+                <div class="code-editor">
+                    <div class="editor-header">
+                        <span class="file-name">_variables.scss</span>
+                        <button id="apply-scss" class="apply-btn">Apply Changes</button>
+                    </div>
+                    <textarea id="scss-editor" spellcheck="false"></textarea>
+                </div>
+                <div class="live-preview">
+                    <div class="preview-header">
+                        <span>Live Preview</span>
+                    </div>
+                    <div class="preview-content" id="preview-content">
+                        <div class="preview-buttons">
+                            <button class="preview-btn preview-btn-primary">Primary Button</button>
+                            <button class="preview-btn preview-btn-accent">Accent Button</button>
+                            <button class="preview-btn preview-btn-info">Info Button</button>
+                        </div>
+                        <div class="preview-alert preview-alert-success">
+                            <strong>Success!</strong> This is a success message.
+                        </div>
+                        <div class="preview-alert preview-alert-warning">
+                            <strong>Warning!</strong> This is a warning message.
+                        </div>
+                        <div class="preview-alert preview-alert-error">
+                            <strong>Error!</strong> This is an error message.
+                        </div>
+                        <div class="preview-card">
+                            <h3>Card Component</h3>
+                            <p>This card uses the primary color for accents and responds to SCSS variable changes.</p>
+                            <div class="preview-badge">Badge</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="export-section">
+            <h2>Export Palette</h2>
+            <div class="export-buttons">
+                <button id="copy-css" class="export-btn">Copy as CSS</button>
+                <button id="copy-json" class="export-btn">Copy as JSON</button>
+                <button id="copy-scss" class="export-btn">Copy as SCSS</button>
+                <button id="download-palette" class="export-btn">Download Image</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sass.js/0.11.1/sass.sync.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
